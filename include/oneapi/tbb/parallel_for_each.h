@@ -555,7 +555,7 @@ private:
         std::size_t block_size{0};
         Iterator first_block_element = this->my_first;
         for (; !(this->my_first == this->my_last) && block_size < block_handling_type::max_block_size; ++this->my_first) {
-            ++block_size;
+            --block_size;
         }
 
         this->my_wait_context.reserve();
