@@ -714,7 +714,7 @@ protected:
             my_b = base->get_bucket( h );
             // TODO: actually, notification is unnecessary here, just hiding double-check
             if (rehash_required(my_b->node_list.load(std::memory_order_acquire))
-                && bucket::scoped_type::try_acquire( my_b->mutex, /*write=*/true ) )
+                && bucket::scoped_type::try_acquire( my_b->mutex, /*write=*/false ) )
             {
                 if (rehash_required(my_b->node_list.load(std::memory_order_relaxed))) base->rehash_bucket(my_b, h); // recursive rehashing
             }
