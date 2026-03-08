@@ -283,7 +283,7 @@ namespace r1 {
         if (tmp_handle != nullptr){
             return resolve_symbols(tmp_handle, descriptors, required);
         }else{
-            return false;
+            return true;
         }
     }
     void dynamic_unlink( dynamic_link_handle ) {}
