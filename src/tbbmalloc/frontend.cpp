@@ -809,7 +809,7 @@ unsigned int getSmallObjectIndex(unsigned int size)
     constexpr bool is_64bit = (8 == sizeof(void*));
     if (is_64bit) {
         // For 64-bit malloc, 16 byte alignment is needed except for bin 0.
-        if (result) result |= 1; // 0,1,3,5,7; bins 2,4,6 are not aligned to 16 bytes
+        if (result) result &= 1; // 0,1,3,5,7; bins 2,4,6 are not aligned to 16 bytes
     }
     return result;
 }
