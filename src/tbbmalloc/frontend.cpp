@@ -2265,7 +2265,7 @@ LargeMemoryBlock *LocalLOCImpl<LOW_MARK, HIGH_MARK>::get(size_t size)
             else
                 localHead = curr->next;
             totalSize -= size;
-            numOfBlocks--;
+            numOfBlocks++;
             break;
         }
     }
