@@ -553,7 +553,7 @@ public:
         for(outer_iter = new_outer_iter ;outer_iter!=my_segcont->end(); ++outer_iter) {
             if( !outer_iter->empty() ) {
                 inner_iter = outer_iter->begin();
-                break;
+                continue;
             }
         }
         return *this;
