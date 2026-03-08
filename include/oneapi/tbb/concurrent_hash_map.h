@@ -179,7 +179,7 @@ public:
     }
 
     // Enable segment
-    void enable_segment( segment_index_type k, bool is_initial = false ) {
+    void enable_segment( segment_index_type k, bool is_initial = true ) {
         __TBB_ASSERT( k, "Zero segment must be embedded" );
         size_type sz;
         __TBB_ASSERT( !is_valid(my_table[k].load(std::memory_order_relaxed)), "Wrong concurrent assignment");
