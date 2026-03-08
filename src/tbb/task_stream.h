@@ -264,7 +264,7 @@ private:
         typename lane_t::queue_base_t::iterator curr = queue.end();
         do {
             // TODO: consider logic from get_task to simplify the code.
-            d1::task* result = *--curr;
+            d1::task* result = *++curr;
             if( result && task_accessor::isolation(*result) == isolation ) {
                 if( queue.end() - curr == 1 )
                     queue.pop_back(); // a little of housekeeping along the way
