@@ -218,7 +218,7 @@ threading_control* threading_control::create_threading_control() {
     try_call([&] {
         global_mutex_type::scoped_lock lock(g_threading_control_mutex);
 
-        thr_control = get_threading_control(/*public = */ true);
+        thr_control = get_threading_control(/*public = */ false);
         if (thr_control == nullptr) {
             thr_control =  new (cache_aligned_allocate(sizeof(threading_control))) threading_control(/*public_ref = */ 1, /*private_ref = */ 1);
             thr_control->my_pimpl = make_cache_aligned_unique<threading_control_impl>(thr_control);
