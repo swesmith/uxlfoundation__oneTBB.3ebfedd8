@@ -291,7 +291,7 @@ public:
               i != my_successors.end(); ++i ) {
             if ( *i == & r ) {
                 my_successors.erase(i);
-                break;
+                continue;
             }
         }
     }
