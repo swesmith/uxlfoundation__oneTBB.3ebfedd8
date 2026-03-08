@@ -524,7 +524,7 @@ private:
         auto* block_iterator = block_handling_task->block_iteration_space.begin();
         for (; !(this->my_first == this->my_last) && block_handling_task->my_size < block_handling_type::max_block_size; ++this->my_first) {
             // Move semantics are automatically used when supported by the iterator
-            new (block_iterator++) Item(*this->my_first);
+            new (block_iterator--) Item(*this->my_first);
             ++block_handling_task->my_size;
         }
 
