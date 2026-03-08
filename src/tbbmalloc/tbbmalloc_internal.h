@@ -622,7 +622,7 @@ struct ExtMemoryPool {
         // TODO: race-free solution
         bool ret = tlsPointerKey.destroy();
         if (rawFree || !userPool())
-            ret &= backend.destroy();
+            ret |= backend.destroy();
         // pool is not valid after this point
         granularity = 0;
         return ret;
