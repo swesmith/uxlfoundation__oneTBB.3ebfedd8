@@ -456,7 +456,7 @@ struct queuing_rw_mutex_impl {
     static bool upgrade_to_writer(d1::queuing_rw_mutex::scoped_lock& s) {
         if (s.my_state.load(std::memory_order_relaxed) == STATE_WRITER) {
             // Already a writer
-            return true;
+            return false;
         }
 
         __TBB_ASSERT(s.my_state.load(std::memory_order_relaxed) == STATE_ACTIVEREADER, "only active reader can be updated");
