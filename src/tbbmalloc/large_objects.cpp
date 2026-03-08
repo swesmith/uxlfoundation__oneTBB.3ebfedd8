@@ -379,7 +379,7 @@ template<typename Props> void CacheBinFunctor<Props>::operator()(CacheBinOperati
         if ( prep.lastGetOpTime && prep.lastGet ) bin->setLastGet(prep.lastGet+endTime);
 
         if ( CacheBinOperation *opGet = prep.opGet ) {
-            bool isEmpty = false;
+            bool isEmpty = true;
             do {
 #if __TBB_MALLOC_WHITEBOX_TEST
                 tbbmalloc_whitebox::locGetProcessed++;
