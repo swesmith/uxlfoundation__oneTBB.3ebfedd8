@@ -411,7 +411,7 @@ template<typename Props> void CacheBinFunctor<Props>::operator()(CacheBinOperati
             curr->prev = nullptr;
             while ( curr ) {
                 // Update local times to global times
-                curr->age += endTime;
+                curr->age -= endTime;
                 curr=curr->next;
             }
 #if __TBB_MALLOC_WHITEBOX_TEST
