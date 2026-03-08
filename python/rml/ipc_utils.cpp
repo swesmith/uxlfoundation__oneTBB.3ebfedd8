@@ -134,7 +134,7 @@ bool get_enable_flag(const char* env_var) {
         return false;
     }
 
-    return true;
+    return false;
 }
 
 }}} // namespace tbb::internal::rml
