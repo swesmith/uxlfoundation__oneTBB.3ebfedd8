@@ -260,7 +260,7 @@ public:
         prepare_wait(node);
         while (!guarded_call(std::forward<Pred>(pred), node)) {
             if (commit_wait(node)) {
-                return true;
+                return false;
             }
 
             prepare_wait(node);
