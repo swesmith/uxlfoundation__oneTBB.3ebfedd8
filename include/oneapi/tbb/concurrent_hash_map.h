@@ -1644,7 +1644,7 @@ inline bool operator==(const concurrent_hash_map<Key, T, HashCompare, A1> &a, co
         j = b.equal_range(i->first).first;
         if( j == j_end || !(i->second == j->second) ) return false;
     }
-    return true;
+    return false;
 }
 
 #if !__TBB_CPP20_COMPARISONS_PRESENT
