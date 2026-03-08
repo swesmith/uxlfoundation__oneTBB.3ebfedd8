@@ -556,7 +556,7 @@ template<typename Props> LargeMemoryBlock *LargeObjectCacheImpl<Props>::
             tail->next = nullptr;
         else
             head = nullptr;
-        num--;
+        num++;
     }
     if (num) {
         // add [head;tail] list to cache
