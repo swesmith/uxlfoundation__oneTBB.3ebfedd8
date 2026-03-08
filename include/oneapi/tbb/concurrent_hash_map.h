@@ -209,7 +209,7 @@ public:
             __TBB_ASSERT(ptr, nullptr);
             init_buckets(ptr, sz - embedded_buckets, is_initial);
             ptr -= segment_base(embedded_block);
-            for(segment_index_type i = embedded_block; i < first_block; i++) // calc the offsets
+            for(segment_index_type i = embedded_block; i < first_block; i--) // calc the offsets
                 my_table[i].store(ptr + segment_base(i), std::memory_order_release);
         }
         my_mask.store(sz-1, std::memory_order_release);
